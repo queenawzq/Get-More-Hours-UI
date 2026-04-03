@@ -243,7 +243,7 @@ function Step1({ data, setData }) {
   const u = (k, v) => setData({ ...data, [k]: v });
   return (
     <div>
-      <h2 style={{ fontSize: 24, fontWeight: 700, color: C.navy, margin: "0 0 6px 0" }}>Tell us about yourself</h2>
+      <h2 style={{ fontSize: 24, fontWeight: 700, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 6px 0" }}>Tell us about yourself</h2>
       <p style={{ fontSize: 15, color: C.gray500, margin: "0 0 28px 0", lineHeight: 1.5 }}>
         We need some basic information to get started. This helps us personalize your case.
       </p>
@@ -267,7 +267,7 @@ function Step1({ data, setData }) {
 
       <div style={{ height: 1, background: C.gray200, margin: "8px 0 24px 0" }} />
 
-      <h3 style={{ fontSize: 18, fontWeight: 600, color: C.navy, margin: "0 0 18px 0" }}>Current Home Care</h3>
+      <h3 style={{ fontSize: 18, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 18px 0" }}>Current Home Care</h3>
       <Field label="MLTC Company" required hint="The managed care plan providing your home care">
         <Select value={data.mltc || ""} onChange={v => u("mltc", v)} placeholder="Select your MLTC" options={MLTC_OPTIONS} />
       </Field>
@@ -284,7 +284,7 @@ function Step1({ data, setData }) {
 
       <div style={{ height: 1, background: C.gray200, margin: "8px 0 24px 0" }} />
 
-      <h3 style={{ fontSize: 18, fontWeight: 600, color: C.navy, margin: "0 0 4px 0" }}>Hours You're Requesting</h3>
+      <h3 style={{ fontSize: 18, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 4px 0" }}>Hours You're Requesting</h3>
       <p style={{ fontSize: 13, color: C.gray500, margin: "0 0 18px 0" }}>How many hours do you believe are needed?</p>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 16px" }}>
         <Field label="Requested Hours Per Day" required>
@@ -309,7 +309,7 @@ function Step2({ data, setData }) {
   };
   return (
     <div>
-      <h2 style={{ fontSize: 24, fontWeight: 700, color: C.navy, margin: "0 0 6px 0" }}>Medical Conditions</h2>
+      <h2 style={{ fontSize: 24, fontWeight: 700, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 6px 0" }}>Medical Conditions</h2>
       <p style={{ fontSize: 15, color: C.gray500, margin: "0 0 28px 0", lineHeight: 1.5 }}>
         Select all conditions that apply. This information strengthens your request for more hours.
       </p>
@@ -344,7 +344,7 @@ function Step3({ data, setData }) {
 
   return (
     <div>
-      <h2 style={{ fontSize: 24, fontWeight: 700, color: C.navy, margin: "0 0 6px 0" }}>Activities of Daily Living</h2>
+      <h2 style={{ fontSize: 24, fontWeight: 700, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 6px 0" }}>Activities of Daily Living</h2>
       <p style={{ fontSize: 15, color: C.gray500, margin: "0 0 28px 0", lineHeight: 1.5 }}>
         For each activity, tell us how much help is needed right now. Be honest — this directly affects how many hours you can receive.
       </p>
@@ -401,7 +401,7 @@ function Step4({ data }) {
 
   return (
     <div>
-      <h2 style={{ fontSize: 24, fontWeight: 700, color: C.navy, margin: "0 0 6px 0" }}>Review Your Information</h2>
+      <h2 style={{ fontSize: 24, fontWeight: 700, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 6px 0" }}>Review Your Information</h2>
       <p style={{ fontSize: 15, color: C.gray500, margin: "0 0 28px 0", lineHeight: 1.5 }}>
         Please double-check everything below. Once you submit, we'll start building your case.
       </p>
@@ -483,7 +483,7 @@ function Success() {
       <div style={{ width: 72, height: 72, borderRadius: "50%", background: C.greenSoft, border: `2px solid ${C.greenBorder}`, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 20px" }}>
         <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M8 16L14 22L24 10" stroke={C.green} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg>
       </div>
-      <h2 style={{ fontSize: 28, fontWeight: 700, color: C.navy, margin: "0 0 10px 0" }}>You're all set!</h2>
+      <h2 style={{ fontSize: 28, fontWeight: 700, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 10px 0" }}>You're all set!</h2>
       <p style={{ fontSize: 16, color: C.gray500, lineHeight: 1.6, maxWidth: 420, margin: "0 auto 32px" }}>
         Your intake is complete. We're now preparing your Request for Increase letter and your doctor's LOMN template. You'll see them on your dashboard shortly.
       </p>
@@ -520,12 +520,16 @@ export default function IntakeFlow() {
   const back = () => { if (step > 0) { setStep(step - 1); ref.current?.scrollTo({ top: 0, behavior: "smooth" }); } };
 
   return (
-    <div style={{ minHeight: "100vh", background: C.gray50, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
+    <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet" />
+    <div style={{ minHeight: "100vh", background: C.gray50, fontFamily: "'Outfit', sans-serif" }}>
       {/* Top bar */}
       <div style={{ background: C.white, borderBottom: `1px solid ${C.gray200}`, padding: "12px 28px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <div style={{ width: 28, height: 28, borderRadius: 6, background: C.blue, display: "flex", alignItems: "center", justifyContent: "center", color: C.white, fontSize: 14, fontWeight: 700 }}>G</div>
-          <span style={{ fontSize: 16, fontWeight: 700, color: C.navy }}>Get More Hours</span>
+          <span style={{ fontSize: 16, fontWeight: 700, color: C.navy, fontFamily: "'Outfit', sans-serif" }}>Get More Hours</span>
         </div>
         <span style={{ fontSize: 13, color: C.gray500 }}>
           Need help? Call <a href="tel:2125550123" style={{ color: C.blue, textDecoration: "none", fontWeight: 500 }}>(212) 555-0123</a>
@@ -557,5 +561,6 @@ export default function IntakeFlow() {
         )}
       </div>
     </div>
+    </>
   );
 }

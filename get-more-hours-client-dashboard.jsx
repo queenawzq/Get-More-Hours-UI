@@ -157,7 +157,7 @@ function DocViewer({ doc, onClose }) {
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 3L5 7L9 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>Back to Dashboard
           </button>
           <div style={{ width: 1, height: 24, background: C.gray200 }} />
-          <h2 style={{ fontSize: 15, fontWeight: 600, color: C.navy, margin: 0 }}>{doc.name}</h2>
+          <h2 style={{ fontSize: 15, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: 0 }}>{doc.name}</h2>
           {doc.status === "review_needed" && <Badge label="Review Needed" color={C.amber} bg={C.amberSoft} border={C.amberBorder} />}
           {doc.status === "ready" && <Badge label="Ready" color={C.green} bg={C.greenSoft} border={C.greenBorder} />}
           {doc.status === "uploaded" && <Badge label="Uploaded" color={C.blue} bg={C.blueSoft} border={C.blueBorder} />}
@@ -243,7 +243,7 @@ function OverviewTab({ tasks, onToggleTask, onViewDoc, onGoToStage }) {
       {/* Stage tracker */}
       <Card style={{ padding: "22px 26px", marginBottom: 18 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-          <h3 style={{ fontSize: 15, fontWeight: 600, color: C.navy, margin: 0 }}>Case Progress</h3>
+          <h3 style={{ fontSize: 15, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: 0 }}>Case Progress</h3>
           <span style={{ fontSize: 12, color: C.gray400 }}>Case #{CASE.caseId}</span>
         </div>
         <div style={{ display: "flex", gap: 10 }}>
@@ -254,7 +254,7 @@ function OverviewTab({ tasks, onToggleTask, onViewDoc, onGoToStage }) {
                 <div style={{ width: 26, height: 26, borderRadius: "50%", marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, background: done ? C.green : active ? C.blue : C.gray300, color: C.white }}>
                   {done ? <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 3.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg> : s.num}
                 </div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: C.navy, marginBottom: 2 }}>{s.title}</div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", marginBottom: 2 }}>{s.title}</div>
                 <div style={{ fontSize: 11, color: C.gray500, marginBottom: 10, lineHeight: 1.3 }}>{s.desc}</div>
                 <Badge label={s.statusLabel} color={s.color} bg={s.bg} border={s.border} />
               </div>
@@ -267,7 +267,7 @@ function OverviewTab({ tasks, onToggleTask, onViewDoc, onGoToStage }) {
           {/* Next Steps */}
           <Card style={{ padding: "22px 26px", marginBottom: 18 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
-              <h3 style={{ fontSize: 15, fontWeight: 600, color: C.navy, margin: 0 }}>Next Steps</h3>
+              <h3 style={{ fontSize: 15, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: 0 }}>Next Steps</h3>
               <span style={{ fontSize: 12, fontWeight: 600, padding: "3px 10px", borderRadius: 20, background: C.amberSoft, color: C.amber, border: `1px solid ${C.amberBorder}` }}>{tasks.filter(t => !t.done).length} remaining</span>
             </div>
             <div style={{ display: "grid", gap: 6 }}>
@@ -284,7 +284,7 @@ function OverviewTab({ tasks, onToggleTask, onViewDoc, onGoToStage }) {
           {/* Documents */}
           <Card style={{ padding: "22px 26px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
-              <h3 style={{ fontSize: 15, fontWeight: 600, color: C.navy, margin: 0 }}>Documents</h3>
+              <h3 style={{ fontSize: 15, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: 0 }}>Documents</h3>
               <Btn small><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1V9M1 5H9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg> Upload</Btn>
             </div>
             {[{ label: "AI-Generated", docs: DOCUMENTS.filter(d => d.type === "generated") }, { label: "Uploaded", docs: DOCUMENTS.filter(d => d.type === "uploaded") }].map(g => (
@@ -305,7 +305,7 @@ function OverviewTab({ tasks, onToggleTask, onViewDoc, onGoToStage }) {
         {/* Right column */}
         <div>
           <Card style={{ padding: "22px 26px", marginBottom: 18 }}>
-            <h3 style={{ fontSize: 15, fontWeight: 600, color: C.navy, margin: "0 0 12px 0" }}>Case Summary</h3>
+            <h3 style={{ fontSize: 15, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 12px 0" }}>Case Summary</h3>
             {[{ l: "MLTC", v: CASE.mltc }, { l: "Started", v: CASE.createdAt }, { l: "Current", v: CASE.currentHours }, { l: "Requesting", v: CASE.requestedHours }].map(r => (
               <div key={r.l} style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", borderBottom: `1px solid ${C.gray100}` }}><span style={{ fontSize: 12, color: C.gray500 }}>{r.l}</span><span style={{ fontSize: 12, fontWeight: 500, color: C.navy }}>{r.v}</span></div>
             ))}
@@ -315,7 +315,7 @@ function OverviewTab({ tasks, onToggleTask, onViewDoc, onGoToStage }) {
             </div>
           </Card>
           <Card style={{ padding: "22px 26px", marginBottom: 18 }}>
-            <h3 style={{ fontSize: 15, fontWeight: 600, color: C.navy, margin: "0 0 14px 0" }}>Timeline</h3>
+            <h3 style={{ fontSize: 15, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 14px 0" }}>Timeline</h3>
             <div style={{ position: "relative", paddingLeft: 20 }}>
               <div style={{ position: "absolute", left: 4.5, top: 4, bottom: 4, width: 2, background: C.gray200 }} />
               {TIMELINE.map((t, i) => <div key={i} style={{ position: "relative", marginBottom: i < TIMELINE.length - 1 ? 14 : 0 }}><div style={{ width: 11, height: 11, borderRadius: "50%", position: "absolute", left: -20, top: 3, background: t.done ? C.green : C.gray300, border: `2px solid ${t.done ? C.greenBorder : C.gray200}` }} /><div style={{ fontSize: 10, fontWeight: 600, color: t.done ? C.gray500 : C.gray400, marginBottom: 1 }}>{t.date}</div><div style={{ fontSize: 12, color: t.done ? C.navy : C.gray400, fontStyle: t.done ? "normal" : "italic" }}>{t.text}</div></div>)}
@@ -349,7 +349,7 @@ function StageTab({ stageNum, onViewDoc }) {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <div style={{ width: 32, height: 32, borderRadius: "50%", background: stage.status === "in_progress" ? C.blue : C.gray300, color: C.white, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, fontWeight: 700 }}>{stageNum}</div>
-            <div><h2 style={{ fontSize: 20, fontWeight: 700, color: C.navy, margin: 0 }}>{stage.title}</h2><p style={{ fontSize: 13, color: C.gray500, margin: "2px 0 0 0" }}>Stage {stageNum} — {stage.desc}</p></div>
+            <div><h2 style={{ fontSize: 20, fontWeight: 700, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: 0 }}>{stage.title}</h2><p style={{ fontSize: 13, color: C.gray500, margin: "2px 0 0 0" }}>Stage {stageNum} — {stage.desc}</p></div>
           </div>
           <Badge label={stage.statusLabel} color={stage.color} bg={stage.bg} border={stage.border} />
         </div>
@@ -365,7 +365,7 @@ function StageTab({ stageNum, onViewDoc }) {
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 20px", borderBottom: expandedDoc === doc.id ? `1px solid ${C.gray100}` : "none" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <div style={{ width: 34, height: 34, borderRadius: 8, background: doc.locked ? C.gray100 : C.blueSoft, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>{doc.locked ? "🔒" : "📄"}</div>
-                    <div><div style={{ fontSize: 14, fontWeight: 600, color: C.navy }}>{doc.name}</div><div style={{ fontSize: 11, color: C.gray400, marginTop: 1 }}>{doc.locked ? "Will be generated when requirements are met" : doc.status === "review_needed" ? "Review needed" : "Ready"}</div></div>
+                    <div><div style={{ fontSize: 14, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif" }}>{doc.name}</div><div style={{ fontSize: 11, color: C.gray400, marginTop: 1 }}>{doc.locked ? "Will be generated when requirements are met" : doc.status === "review_needed" ? "Review needed" : "Ready"}</div></div>
                   </div>
                   <div style={{ display: "flex", gap: 6 }}>
                     {doc.status === "review_needed" && <Badge label="Review Needed" color={C.amber} bg={C.amberSoft} border={C.amberBorder} />}
@@ -390,7 +390,7 @@ function StageTab({ stageNum, onViewDoc }) {
                     <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
                       <div style={{ flex: 1 }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 3 }}>
-                          <span style={{ fontSize: 14, fontWeight: 600, color: C.navy }}>{u.name}</span>
+                          <span style={{ fontSize: 14, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif" }}>{u.name}</span>
                           {u.required && <span style={{ fontSize: 9, fontWeight: 700, padding: "2px 6px", borderRadius: 3, background: u.critical ? C.blue : C.gray500, color: C.white }}>REQUIRED</span>}
                         </div>
                         <div style={{ fontSize: 12, color: C.gray500, lineHeight: 1.35 }}>{u.desc}</div>
@@ -418,7 +418,7 @@ function StageTab({ stageNum, onViewDoc }) {
         <div>
           {/* Progress */}
           <Card style={{ padding: "22px 24px", marginBottom: 18 }}>
-            <h3 style={{ fontSize: 15, fontWeight: 600, color: C.navy, margin: "0 0 16px 0" }}>Progress</h3>
+            <h3 style={{ fontSize: 15, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 16px 0" }}>Progress</h3>
             <div style={{ position: "relative", paddingLeft: 20 }}>
               <div style={{ position: "absolute", left: 4.5, top: 4, bottom: 4, width: 2, background: C.gray200 }} />
               {detail.timeline.map((item, i) => (
@@ -458,7 +458,7 @@ function Sidebar({ activeTab, onTabChange }) {
     <div style={{ width: 210, background: C.white, borderRight: `1px solid ${C.gray200}`, display: "flex", flexDirection: "column", flexShrink: 0 }}>
       <div style={{ padding: "14px 18px", borderBottom: `1px solid ${C.gray200}`, display: "flex", alignItems: "center", gap: 8 }}>
         <div style={{ width: 26, height: 26, borderRadius: 6, background: C.blue, display: "flex", alignItems: "center", justifyContent: "center", color: C.white, fontSize: 13, fontWeight: 700 }}>G</div>
-        <span style={{ fontSize: 15, fontWeight: 700, color: C.navy }}>Get More Hours</span>
+        <span style={{ fontSize: 15, fontWeight: 700, color: C.navy, fontFamily: "'Outfit', sans-serif" }}>Get More Hours</span>
       </div>
       <nav style={{ padding: "10px 8px", flex: 1 }}>
         <button onClick={() => onTabChange("overview")} style={{ display: "flex", alignItems: "center", gap: 9, width: "100%", padding: "9px 10px", marginBottom: 2, borderRadius: 7, border: "none", background: activeTab === "overview" ? C.blueSoft : "transparent", color: activeTab === "overview" ? C.blue : C.gray700, fontWeight: activeTab === "overview" ? 600 : 400, fontSize: 13, cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}>📊 Overview</button>
@@ -505,12 +505,16 @@ export default function ClientDashboard() {
   const viewingDoc = viewingDocId ? DOCUMENTS.find(d => d.id === viewingDocId) : null;
 
   return (
-    <div style={{ minHeight: "100vh", background: C.gray50, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", display: "flex" }}>
+    <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet" />
+    <div style={{ minHeight: "100vh", background: C.gray50, fontFamily: "'Outfit', sans-serif", display: "flex" }}>
       <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
       <div style={{ flex: 1, overflow: "auto" }}>
         <div style={{ background: C.white, borderBottom: `1px solid ${C.gray200}`, padding: "16px 28px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div>
-            <h1 style={{ fontSize: 20, fontWeight: 700, color: C.navy, margin: 0 }}>Welcome back, Jane</h1>
+            <h1 style={{ fontSize: 20, fontWeight: 700, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: 0 }}>Welcome back, Jane</h1>
             <p style={{ fontSize: 13, color: C.gray500, margin: "3px 0 0 0" }}>Your case is in <span style={{ fontWeight: 600, color: C.blue }}>Stage 1 — Request for Increase</span></p>
           </div>
           <div style={{ display: "flex", gap: 8 }}>
@@ -525,13 +529,13 @@ export default function ClientDashboard() {
           {activeTab === "stage3" && <StageTab stageNum={3} onViewDoc={setViewingDocId} />}
           {activeTab === "documents" && (
             <div>
-              <h2 style={{ fontSize: 18, fontWeight: 700, color: C.navy, margin: "0 0 16px 0" }}>All Documents</h2>
+              <h2 style={{ fontSize: 18, fontWeight: 700, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 16px 0" }}>All Documents</h2>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                 {DOCUMENTS.map(doc => (
                   <Card key={doc.id} style={{ padding: "18px 20px", cursor: "pointer" }} onClick={() => setViewingDocId(doc.id)}>
                     <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
                       <div style={{ width: 34, height: 34, borderRadius: 8, background: doc.type === "generated" ? C.blueSoft : C.gray100, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>{doc.type === "generated" ? "📄" : "📎"}</div>
-                      <div style={{ flex: 1 }}><div style={{ fontSize: 14, fontWeight: 600, color: C.navy }}>{doc.name}</div><div style={{ fontSize: 11, color: C.gray400, marginTop: 1 }}>Stage {doc.stage} · {doc.date}</div></div>
+                      <div style={{ flex: 1 }}><div style={{ fontSize: 14, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif" }}>{doc.name}</div><div style={{ fontSize: 11, color: C.gray400, marginTop: 1 }}>Stage {doc.stage} · {doc.date}</div></div>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                       {doc.status === "review_needed" ? <Badge label="Review Needed" color={C.amber} bg={C.amberSoft} border={C.amberBorder} /> : doc.status === "ready" ? <Badge label="Ready" color={C.green} bg={C.greenSoft} border={C.greenBorder} /> : <Badge label="Uploaded" color={C.blue} bg={C.blueSoft} border={C.blueBorder} />}
@@ -553,5 +557,6 @@ export default function ClientDashboard() {
       </div>
       {viewingDoc && <DocViewer doc={viewingDoc} onClose={() => setViewingDocId(null)} />}
     </div>
+    </>
   );
 }

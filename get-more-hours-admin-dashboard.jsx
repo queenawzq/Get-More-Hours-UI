@@ -101,7 +101,7 @@ function Sidebar({ activeTab, onTabChange }) {
       <div style={{ padding: "14px 18px", borderBottom: `1px solid ${C.gray200}`, display: "flex", alignItems: "center", gap: 8 }}>
         <div style={{ width: 26, height: 26, borderRadius: 6, background: C.blue, display: "flex", alignItems: "center", justifyContent: "center", color: C.white, fontSize: 13, fontWeight: 700 }}>G</div>
         <div>
-          <div style={{ fontSize: 14, fontWeight: 700, color: C.navy }}>Get More Hours</div>
+          <div style={{ fontSize: 14, fontWeight: 700, color: C.navy, fontFamily: "'Outfit', sans-serif" }}>Get More Hours</div>
           <div style={{ fontSize: 10, color: C.gray400 }}>Admin</div>
         </div>
       </div>
@@ -157,7 +157,7 @@ function Overview({ clients, onSelectClient }) {
         {/* Client table */}
         <Card style={{ overflow: "hidden" }}>
           <div style={{ padding: "16px 22px", borderBottom: `1px solid ${C.gray200}`, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <h3 style={{ fontSize: 15, fontWeight: 600, color: C.navy, margin: 0 }}>All Cases</h3>
+            <h3 style={{ fontSize: 15, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: 0 }}>All Cases</h3>
             <input placeholder="Search clients..." style={{ padding: "6px 12px", fontSize: 12, border: `1px solid ${C.gray300}`, borderRadius: 6, outline: "none", width: 180, fontFamily: "inherit" }}
               onFocus={e => { e.target.style.borderColor = C.blue; e.target.style.boxShadow = `0 0 0 3px ${C.blueSoft}`; }}
               onBlur={e => { e.target.style.borderColor = C.gray300; e.target.style.boxShadow = "none"; }} />
@@ -202,7 +202,7 @@ function Overview({ clients, onSelectClient }) {
         <div>
           {/* White Glove queue */}
           <Card style={{ padding: "18px 20px", marginBottom: 14 }}>
-            <h3 style={{ fontSize: 14, fontWeight: 600, color: C.navy, margin: "0 0 12px 0" }}>✨ White Glove Queue</h3>
+            <h3 style={{ fontSize: 14, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 12px 0" }}>✨ White Glove Queue</h3>
             {wgClients.map(c => (
               <div key={c.id} onClick={() => onSelectClient(c.id)} style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 0", borderBottom: `1px solid ${C.gray100}`, cursor: "pointer" }}>
                 <div style={{ width: 30, height: 30, borderRadius: "50%", background: C.blueSoft, color: C.blue, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700 }}>{c.name.split(" ").map(n => n[0]).join("")}</div>
@@ -217,7 +217,7 @@ function Overview({ clients, onSelectClient }) {
 
           {/* Docs to review */}
           <Card style={{ padding: "18px 20px", marginBottom: 14 }}>
-            <h3 style={{ fontSize: 14, fontWeight: 600, color: C.navy, margin: "0 0 12px 0" }}>📄 Docs to Review</h3>
+            <h3 style={{ fontSize: 14, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 12px 0" }}>📄 Docs to Review</h3>
             {clients.filter(c => c.reviewCount > 0).length === 0 ? (
               <p style={{ fontSize: 13, color: C.gray400, margin: 0 }}>All caught up!</p>
             ) : clients.filter(c => c.reviewCount > 0).map(c => (
@@ -233,14 +233,14 @@ function Overview({ clients, onSelectClient }) {
 
           {/* Stage breakdown */}
           <Card style={{ padding: "18px 20px" }}>
-            <h3 style={{ fontSize: 14, fontWeight: 600, color: C.navy, margin: "0 0 12px 0" }}>Stage Breakdown</h3>
+            <h3 style={{ fontSize: 14, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 12px 0" }}>Stage Breakdown</h3>
             {[1, 2, 3].map(s => {
               const count = clients.filter(c => c.stage === s).length;
               return (
                 <div key={s} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 0", borderBottom: `1px solid ${C.gray100}` }}>
                   <div style={{ width: 24, height: 24, borderRadius: "50%", background: C.blueSoft, color: C.blue, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700 }}>{s}</div>
                   <span style={{ flex: 1, fontSize: 13, color: C.navy }}>{STAGE_LABELS[s]}</span>
-                  <span style={{ fontSize: 15, fontWeight: 700, color: C.navy }}>{count}</span>
+                  <span style={{ fontSize: 15, fontWeight: 700, color: C.navy, fontFamily: "'Outfit', sans-serif" }}>{count}</span>
                 </div>
               );
             })}
@@ -276,7 +276,7 @@ function ClientDetail({ client, onBack, onViewDoc }) {
         </button>
         <div style={{ flex: 1 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: C.navy, margin: 0 }}>{client.name}</h2>
+            <h2 style={{ fontSize: 20, fontWeight: 700, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: 0 }}>{client.name}</h2>
             <Badge label={`Stage ${client.stage} · ${sm.label}`} color={sm.color} bg={sm.bg} border={sm.border} />
             {client.tier === "wg" && <span style={{ fontSize: 11, fontWeight: 600, padding: "3px 8px", borderRadius: 4, background: C.purpleSoft, color: C.purple }}>✨ White Glove</span>}
           </div>
@@ -288,7 +288,7 @@ function ClientDetail({ client, onBack, onViewDoc }) {
         <div>
           {/* Case info */}
           <Card style={{ padding: "20px 24px", marginBottom: 14 }}>
-            <h3 style={{ fontSize: 14, fontWeight: 600, color: C.navy, margin: "0 0 14px 0" }}>Case Details</h3>
+            <h3 style={{ fontSize: 14, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 14px 0" }}>Case Details</h3>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "14px 20px" }}>
               {[
                 { l: "MLTC", v: client.mltc }, { l: "Current Hours", v: `${client.current} hrs/day` }, { l: "Requesting", v: `${client.requested} hrs/day, ${client.days}d/wk` },
@@ -310,7 +310,7 @@ function ClientDetail({ client, onBack, onViewDoc }) {
 
           {/* Documents */}
           <Card style={{ padding: "20px 24px", marginBottom: 14 }}>
-            <h3 style={{ fontSize: 14, fontWeight: 600, color: C.navy, margin: "0 0 14px 0" }}>Documents ({client.docs.length})</h3>
+            <h3 style={{ fontSize: 14, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 14px 0" }}>Documents ({client.docs.length})</h3>
             {client.docs.length === 0 ? (
               <p style={{ fontSize: 13, color: C.gray400, margin: 0 }}>No documents yet.</p>
             ) : client.docs.map(doc => (
@@ -329,7 +329,7 @@ function ClientDetail({ client, onBack, onViewDoc }) {
           {/* Billing */}
           <Card style={{ padding: "20px 24px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
-              <h3 style={{ fontSize: 14, fontWeight: 600, color: C.navy, margin: 0 }}>Billing</h3>
+              <h3 style={{ fontSize: 14, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: 0 }}>Billing</h3>
               <span style={{ fontSize: 14, fontWeight: 700, color: C.green }}>Total: ${totalPaid}</span>
             </div>
             {client.billing.map((b, i) => (
@@ -349,7 +349,7 @@ function ClientDetail({ client, onBack, onViewDoc }) {
 
         {/* CRM Notes */}
         <Card style={{ padding: "20px 22px", alignSelf: "start" }}>
-          <h3 style={{ fontSize: 14, fontWeight: 600, color: C.navy, margin: "0 0 14px 0" }}>CRM Notes</h3>
+          <h3 style={{ fontSize: 14, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 14px 0" }}>CRM Notes</h3>
           <div style={{ marginBottom: 16 }}>
             <textarea value={newNote} onChange={e => setNewNote(e.target.value)} placeholder="Add a note about this case..." rows={3} style={{ width: "100%", padding: "9px 12px", fontSize: 13, border: `1px solid ${C.gray300}`, borderRadius: 8, outline: "none", resize: "vertical", fontFamily: "inherit", color: C.navy, lineHeight: 1.4, boxSizing: "border-box" }}
               onFocus={e => { e.target.style.borderColor = C.blue; e.target.style.boxShadow = `0 0 0 3px ${C.blueSoft}`; }}
@@ -391,7 +391,7 @@ function AdminDocViewer({ doc, clientName, onClose }) {
           <div style={{ width: 1, height: 24, background: C.gray200 }} />
           <span style={{ fontSize: 12, fontWeight: 500, color: C.gray500 }}>Client: <b style={{ color: C.navy }}>{clientName}</b></span>
           <div style={{ width: 1, height: 24, background: C.gray200 }} />
-          <h2 style={{ fontSize: 15, fontWeight: 600, color: C.navy, margin: 0 }}>{doc.name}</h2>
+          <h2 style={{ fontSize: 15, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: 0 }}>{doc.name}</h2>
           {doc.status === "review_needed" && !reviewed && <Badge label="Review Needed" color={C.amber} bg={C.amberSoft} border={C.amberBorder} />}
           {(doc.status !== "review_needed" || reviewed) && <Badge label={reviewed ? "Reviewed" : doc.status === "ready" ? "Ready" : "Uploaded"} color={C.green} bg={C.greenSoft} border={C.greenBorder} />}
         </div>
@@ -504,11 +504,15 @@ export default function AdminDashboard() {
   const client = clientId ? CLIENTS.find(c => c.id === clientId) : null;
 
   return (
-    <div style={{ minHeight: "100vh", background: C.gray50, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", display: "flex" }}>
+    <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet" />
+    <div style={{ minHeight: "100vh", background: C.gray50, fontFamily: "'Outfit', sans-serif", display: "flex" }}>
       <Sidebar activeTab={tab} onTabChange={t => { setTab(t); if (t !== "clients") setClientId(null); }} />
       <div style={{ flex: 1, overflow: "auto" }}>
         <div style={{ background: C.white, borderBottom: `1px solid ${C.gray200}`, padding: "14px 28px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <h1 style={{ fontSize: 18, fontWeight: 700, color: C.navy, margin: 0 }}>
+          <h1 style={{ fontSize: 18, fontWeight: 700, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: 0 }}>
             {tab === "overview" && "Dashboard"}
             {tab === "clients" && (client ? client.name : "All Clients")}
             {tab === "billing" && "Billing"}
@@ -526,7 +530,7 @@ export default function AdminDashboard() {
           {(tab === "billing" || tab === "settings") && (
             <Card style={{ padding: 48, textAlign: "center" }}>
               <div style={{ fontSize: 32, marginBottom: 10 }}>{tab === "billing" ? "💳" : "⚙️"}</div>
-              <h3 style={{ fontSize: 18, fontWeight: 600, color: C.navy, margin: "0 0 6px 0" }}>{tab === "billing" ? "Billing Overview" : "Settings"}</h3>
+              <h3 style={{ fontSize: 18, fontWeight: 600, color: C.navy, fontFamily: "'Outfit', sans-serif", margin: "0 0 6px 0" }}>{tab === "billing" ? "Billing Overview" : "Settings"}</h3>
               <p style={{ fontSize: 14, color: C.gray500 }}>Full {tab} management available in production.</p>
             </Card>
           )}
@@ -534,5 +538,6 @@ export default function AdminDashboard() {
       </div>
       {viewDoc && <AdminDocViewer doc={viewDoc} clientName={viewDocClient} onClose={() => setViewDoc(null)} />}
     </div>
+    </>
   );
 }
